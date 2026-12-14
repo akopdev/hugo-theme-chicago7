@@ -33,11 +33,10 @@
 
     // Content
     > article {
-      $close-selector: if(
-        $enable-classes,
-        ".close, :is(a, button)[rel=prev]",
-        ":is(a, button)[rel=prev]"
-      );
+      $close-selector: ":is(a, button)[rel=prev]";
+      @if $enable-classes {
+        $close-selector: ".close, :is(a, button)[rel=prev]";
+      }
       width: 100%;
       max-height: calc(100vh - var(#{$css-var-prefix}spacing) * 2);
       margin: var(#{$css-var-prefix}spacing);
